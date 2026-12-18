@@ -1,0 +1,139 @@
+[
+  {
+    "date": "20260101",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "New Year's Day",
+    "types": [
+      "Public",
+      "Bank"
+    ]
+  },
+  {
+    "date": "20260119",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "Martin Luther King, Jr. Day",
+    "types": [
+      "Public",
+      "Bank"
+    ]
+  },
+  {
+    "date": "20260212",
+    "isHoliday": false,
+    "kind": "observance",
+    "name": "Lincoln's Birthday",
+    "types": [
+      "Observance"
+    ]
+  },
+  {
+    "date": "20260216",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "Washington's Birthday",
+    "types": [
+      "Public",
+      "Bank"
+    ]
+  },
+  {
+    "date": "20260403",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "Good Friday",
+    "types": [
+      "Public"
+    ]
+  },
+  {
+    "date": "20260508",
+    "isHoliday": false,
+    "kind": "observance",
+    "name": "Truman Day",
+    "types": [
+      "School",
+      "Authorities"
+    ]
+  },
+  {
+    "date": "20260525",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "Memorial Day",
+    "types": [
+      "Public",
+      "Bank"
+    ]
+  },
+  {
+    "date": "20260619",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "Juneteenth National Independence Day",
+    "types": [
+      "Public",
+      "Bank"
+    ]
+  },
+  {
+    "date": "20260703",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "Independence Day",
+    "types": [
+      "Public",
+      "Bank"
+    ]
+  },
+  {
+    "date": "20260907",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "Labor Day",
+    "types": [
+      "Public",
+      "Bank"
+    ]
+  },
+  {
+    "date": "20261012",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "Columbus Day",
+    "types": [
+      "Public"
+    ]
+  },
+  {
+    "date": "20261111",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "Veterans Day",
+    "types": [
+      "Public",
+      "Bank"
+    ]
+  },
+  {
+    "date": "20261126",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "Thanksgiving Day",
+    "types": [
+      "Public",
+      "Bank"
+    ]
+  },
+  {
+    "date": "20261225",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "Christmas Day",
+    "types": [
+      "Public",
+      "Bank"
+    ]
+  }
+]

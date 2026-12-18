@@ -1,0 +1,4 @@
+- insert:
+    - id: habit-agent
+      name: '@local/habit-agent'
+      config: {}

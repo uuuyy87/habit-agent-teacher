@@ -1,0 +1,22 @@
+[
+  {
+    "date": "20260101",
+    "isHoliday": true,
+    "name": "Tết dương lịch"
+  },
+  {
+    "date": "20260430",
+    "isHoliday": true,
+    "name": "Ngày Giải phóng miền Nam, thống nhất đất nước"
+  },
+  {
+    "date": "20260501",
+    "isHoliday": true,
+    "name": "Ngày Quốc tế lao động"
+  },
+  {
+    "date": "20260902",
+    "isHoliday": true,
+    "name": "Quốc khánh"
+  }
+]

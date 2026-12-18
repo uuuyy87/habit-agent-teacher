@@ -1,0 +1,97 @@
+[
+  {
+    "date": "20260101",
+    "isHoliday": true,
+    "name": "Neujahr"
+  },
+  {
+    "date": "20260106",
+    "isHoliday": true,
+    "name": "Heilige Drei Könige"
+  },
+  {
+    "date": "20260308",
+    "isHoliday": true,
+    "name": "Internationaler Frauentag"
+  },
+  {
+    "date": "20260403",
+    "isHoliday": true,
+    "name": "Karfreitag"
+  },
+  {
+    "date": "20260405",
+    "isHoliday": true,
+    "name": "Ostersonntag"
+  },
+  {
+    "date": "20260406",
+    "isHoliday": true,
+    "name": "Ostermontag"
+  },
+  {
+    "date": "20260501",
+    "isHoliday": true,
+    "name": "Tag der Arbeit"
+  },
+  {
+    "date": "20260514",
+    "isHoliday": true,
+    "name": "Christi Himmelfahrt"
+  },
+  {
+    "date": "20260524",
+    "isHoliday": true,
+    "name": "Pfingstsonntag"
+  },
+  {
+    "date": "20260525",
+    "isHoliday": true,
+    "name": "Pfingstmontag"
+  },
+  {
+    "date": "20260604",
+    "isHoliday": true,
+    "name": "Fronleichnam"
+  },
+  {
+    "date": "20260815",
+    "isHoliday": true,
+    "name": "Mariä Himmelfahrt"
+  },
+  {
+    "date": "20260920",
+    "isHoliday": true,
+    "name": "Weltkindertag"
+  },
+  {
+    "date": "20261003",
+    "isHoliday": true,
+    "name": "Tag der Deutschen Einheit"
+  },
+  {
+    "date": "20261031",
+    "isHoliday": true,
+    "name": "Reformationstag"
+  },
+  {
+    "date": "20261101",
+    "isHoliday": true,
+    "name": "Allerheiligen"
+  },
+  {
+    "date": "20261118",
+    "isHoliday": true,
+    "name": "Buß- und Bettag"
+  },
+  {
+    "date": "20261225",
+    "isHoliday": true,
+    "name": "Erster Weihnachtstag"
+  },
+  {
+    "date": "20261226",
+    "isHoliday": true,
+    "name": "Zweiter Weihnachtstag"
+  }
+]

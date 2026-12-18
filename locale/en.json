@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Habit agent",
+    "description": "Record habits, query habits, check schedule fit, and serve them over an HTTP API for the app.",
+    "detail": "docs/DETAIL.md"
+  }
+}

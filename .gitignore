@@ -1,0 +1,7 @@
+# Never commit a real installation's private runtime data.
+node_modules/
+data/*
+!data/holidays-*.json
+*.log
+.DS_Store
+Thumbs.db

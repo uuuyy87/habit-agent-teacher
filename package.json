@@ -1,0 +1,36 @@
+{
+  "name": "@local/habit-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "本地習慣 Agent：記錄習慣、查詢習慣、算行程契合度，並以 HTTP API 供雙核 AI 通訊管家 App 使用。",
+  "type": "module",
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/*.js",
+    "bin/cloudflared.exe",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs/DETAIL.md",
+    "data/holidays-*.json",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}

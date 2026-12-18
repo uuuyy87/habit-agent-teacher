@@ -1,0 +1,92 @@
+[
+  {
+    "date": "20260101",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "New Year's Day",
+    "types": [
+      "Public"
+    ]
+  },
+  {
+    "date": "20260218",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "Ash Wednesday",
+    "types": [
+      "Public"
+    ]
+  },
+  {
+    "date": "20260403",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "Good Friday",
+    "types": [
+      "Public"
+    ]
+  },
+  {
+    "date": "20260406",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "Easter Monday",
+    "types": [
+      "Public"
+    ]
+  },
+  {
+    "date": "20260525",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "Labour Day",
+    "types": [
+      "Public"
+    ]
+  },
+  {
+    "date": "20260801",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "Emancipation Day",
+    "types": [
+      "Public"
+    ]
+  },
+  {
+    "date": "20260806",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "Independence Day",
+    "types": [
+      "Public"
+    ]
+  },
+  {
+    "date": "20261019",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "National Heroes Day",
+    "types": [
+      "Public"
+    ]
+  },
+  {
+    "date": "20261225",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "Christmas Day",
+    "types": [
+      "Public"
+    ]
+  },
+  {
+    "date": "20261226",
+    "isHoliday": true,
+    "kind": "holiday",
+    "name": "Boxing Day",
+    "types": [
+      "Public"
+    ]
+  }
+]

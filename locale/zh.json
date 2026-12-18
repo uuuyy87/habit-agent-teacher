@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "本地習慣 Agent",
+    "description": "記錄習慣、查詢習慣、算行程契合度，並以 HTTP API 供 App 呼叫。",
+    "detail": "docs/DETAIL.md"
+  }
+}

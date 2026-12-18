@@ -13,7 +13,7 @@
 
 ## 安裝（Windows，教師試用）
 
-1. 先安裝並能正常開啟 DeepSeek Harness（DSH）。本包在 DSH `0.3.0-rc.4` 上實測；**不需要開啟創造模式**。
+1. 先安裝並能正常開啟 DeepSeek Harness（DSH）。本包在 DSH `0.2.2-rc.5` 與 `0.3.0-rc.4` 上實測可載入；**不需要開啟創造模式**。
 2. 把 `habit-agent-teacher.zip` 解壓縮到固定資料夾（例如 `文件\habit-agent-teacher`）。之後不要移動或刪除這個資料夾，也不要直接在壓縮檔裡點選。
 3. 開啟 DSH 的 **Plugins（插件）** 頁，選 **Add plugin／新增插件**，選擇解壓縮後的那個資料夾（裡面直接看得到 `package.json` 的那一層）。
 4. 安裝後啟用 **本地習慣 Agent / Habit agent**。插件會自己在那台電腦開啟連接埠 8765；畫面下方或插件設定頁應出現 Habit Agent 狀態與配對 QR。

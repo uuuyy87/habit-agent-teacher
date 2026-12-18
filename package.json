@@ -1,11 +1,11 @@
 {
   "name": "@local/habit-agent",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "本地習慣 Agent：記錄習慣、查詢習慣、算行程契合度，並以 HTTP API 供雙核 AI 通訊管家 App 使用。",
   "type": "module",
   "engines": {
-    "dsh": "^0.3.0-rc.4"
+    "dsh": "^0.2.2-rc.5 || ^0.3.0-rc.4"
   },
   "exports": {
     ".": "./index.js",

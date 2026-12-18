@@ -2,6 +2,10 @@
 
 雙核 AI 通訊管家（Shuang-He AI Communication Butler）的電腦端插件：把習慣、行程、權限審核與 AI 詢問意見集中在自己的電腦上，再讓手機 App 透過區網或 HTTPS tunnel 連回來。
 
+## 示範影片
+
+- YouTube 影片說明：<https://youtu.be/a-ZE7Y0nBqc>
+
 ## 功能
 
 - 提供 `record_habit`、`query_habits`、`check_fit`、`ask_user_opinion` 四個 DSH 工具。

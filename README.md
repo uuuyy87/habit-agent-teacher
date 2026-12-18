@@ -2,10 +2,14 @@
 
 這是「雙核 AI 通訊管家」的電腦端 DSH 插件（Habit agent）。它要在老師自己的 Windows 電腦上，和 DeepSeek Harness（DSH）一起跑；手機 App 只是透過區網或 tunnel 連回這台電腦。
 
+## 示範影片
+
+- YouTube：<https://youtu.be/a-ZE7Y0nBqc>（雙核AI通訊管家 vibecoding期末專案錄影）
+
 ## 三步驟開啟
 
 1. **解壓縮**：把 `habit-agent-teacher.zip` 解壓縮到固定位置（例如 `文件\habit-agent-teacher`）。解開後資料夾內要直接看得到 `package.json`、`index.js`、`lib`、`bin`、`data`。
-2. **在 DSH 安裝**：開啟 DSH → 左側 **Plugins（插件）** → **Add plugin（新增插件）** → 選取剛剛解壓縮的資料夾。**不需要切到創造模式**，也不用改任何程式。
+2. **在 DSH 安裝**：開啟 DSH → 左側 **Plugins（插件）** → **Add plugin（新增插件）** → 選取剛剛解壓縮的資料夾，或直接貼上 GitHub 安裝字串 `github:uuuyy87/habit-agent-teacher`。**不需要切到創造模式**，也不用改任何程式。
 3. **啟用並配對**：啟用 **本地習慣 Agent / Habit agent**。成功後插件頁／設定頁會顯示 Habit Agent 狀態、配對 QR 或配對連結；用手機 App 掃描或貼上連結即可。
 
 ## 使用前確認

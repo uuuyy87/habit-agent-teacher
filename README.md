@@ -30,3 +30,10 @@
 - 在插件設定頁看裝置白名單、配對 QR、待審核數量。
 
 更完整的功能、啟動行為與已知限制請看 `docs/DETAIL.md`（插件詳情頁也會顯示同一份）。遇到問題時先看 DSH 的錯誤訊息或 `data\tunnel.log`，並把當時的操作步驟記下來回報。
+
+## 授權
+
+- **原創程式碼**：以 **GNU Affero General Public License v3.0 only（AGPL-3.0-only）** 釋出，版權所有 © 2026 uuuyy87。完整條文見 [`LICENSE`](LICENSE)。
+- **商業授權**：若要在不符合 AGPL-3.0 的閉源產品或商業網路服務中使用本插件，請先取得著作權人的個別商業授權；詳見 [`COMMERCIAL.md`](COMMERCIAL.md)。AGPL 不會自動授予商業豁免。
+- **第三方元件**：`bin/cloudflared.exe` 是 Cloudflare 的 cloudflared，依 **Apache License 2.0** 使用，不屬於本專案 AGPL 原創程式碼；授權全文見 [`bin/LICENSE.cloudflared`](bin/LICENSE.cloudflared)，其他第三方說明見 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+- **外部貢獻**：為維持雙授權，外部程式碼貢獻須先取得著作權人書面同意並簽署貢獻者授權協議（CLA）。Bug 回報與使用意見不受此限。

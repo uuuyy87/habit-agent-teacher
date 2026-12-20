@@ -46,3 +46,8 @@
 
 - 習慣、行程、裝置白名單、通知與 tunnel 紀錄都存在插件自己資料夾的 `data/`。這是本機資料，移除插件前請先自行備份需要的習慣與行程。
 - 對外 API 需要配對取得的裝置權杖；新裝置預設是待信任，必須由已信任裝置或 DSH 插件頁核准，通過後才能使用受保護端點。
+
+## 授權
+
+- 本專案原創程式碼以 **AGPL-3.0-only** 釋出（見 `LICENSE`）；商業閉源使用需另取得商業授權（見 `COMMERCIAL.md`）。
+- `bin/cloudflared.exe` 為第三方 Cloudflare cloudflared，依 **Apache License 2.0** 使用（全文見 `bin/LICENSE.cloudflared`），不受本專案 AGPL 涵蓋。

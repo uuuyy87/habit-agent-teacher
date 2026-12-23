@@ -1051,9 +1051,17 @@ export function createApiHandler(store, deps = {}) {
     }
     const agent = await ensureAgent();
     const pairing = await ensurePairing(false);
-    const base = tunnelUrl || requestBase(req);
+    const base = requestBase(req);
+    const localBase = 'http://' + lanIp() + (req.socket?.localPort ? ':' + req.socket.localPort : '');
+    const localAppUrl =
+      localBase + '/app/?code=' + encodeURIComponent(pairing.code) +
+      '&name=' + encodeURIComponent(agent.name || 'Habit Agent') +
+      '&url=' + encodeURIComponent(localBase);
     sendJson(res, 200, {
       connect: connectString(base, agent, pairing),
+      lanConnect: connectString(localBase, agent, pairing),
+      publicConnect: tunnelUrl ? connectString(tunnelUrl, agent, pairing) : '',
+      localAppUrl,
       code: pairing.code,
       expiresAt: pairing.expiresAt,
       ttlSeconds: Math.max(0, Math.round((pairing.expiresAt - Date.now()) / 1000)),
@@ -1674,15 +1682,25 @@ export function createApiHandler(store, deps = {}) {
     const lanBase = 'http://' + lanIp() + (port ? ':' + port : '');
     const localAppUrl =
       lanBase + '/app/?code=' + encodeURIComponent(pairing.code) +
-      '&name=' + encodeURIComponent(agent.name || 'Habit Agent');
-    const connect = connectString(tunnelUrl || lanBase, agent, pairing);
+      '&name=' + encodeURIComponent(agent.name || 'Habit Agent') +
+      '&url=' + encodeURIComponent(lanBase);
+    const connectLocal = connectString(lanBase, agent, pairing);
+    const connectPublic = tunnelUrl ? connectString(tunnelUrl, agent, pairing) : '';
     const makeQr = (data) =>
       'https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=' + encodeURIComponent(data);
-    const qr = makeQr(connect);
-    const localQr = makeQr(localAppUrl);
+    const qrLocal = makeQr(localAppUrl);
+    const qrOther = makeQr(connectPublic || connectLocal);
     const escHtml = (s) =>
       String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const expiresAt = pairing.expiresAt;
+    const publicCard = tunnelUrl
+      ? '<div style="max-width:560px;margin:0 auto 18px;background:#111c32;border:1px solid #334155;border-radius:16px;padding:18px">' +
+        '<div style="font-size:14px;font-weight:700;color:#cbd5e1;margin-bottom:6px">方式 2｜跨網路／用已開啟的 App 內建掃碼（公網隧道）</div>' +
+        '<p style="color:#94a3b8;font-size:12px;line-height:1.5;margin:0 0 10px">只有不在同一個 Wi-Fi，或要用 App 內建掃碼跨網路時才用這個。它走公網隧道。</p>' +
+        '<img id="qr" src="' + qrOther + '" width="220" height="220" alt="App 內建掃碼 QR code" style="background:#fff;padding:10px;border-radius:14px" />' +
+        '<div style="margin-top:10px"><button id="cpyPublic" style="background:#0f172a;color:#94a3b8;border:1px solid #334155;font-weight:700;padding:8px 14px;border-radius:9px;font-size:12px;cursor:pointer">複製公網連結</button></div>' +
+        '</div>'
+      : '';
     const html =
       '<!doctype html><html><head><meta charset="utf-8">' +
       '<meta name="viewport" content="width=device-width,initial-scale=1">' +
@@ -1690,34 +1708,31 @@ export function createApiHandler(store, deps = {}) {
       '<body style="margin:0;background:#0f172a;color:#fff;font-family:-apple-system,Segoe UI,sans-serif;text-align:center;padding:36px 20px">' +
       '<div id="pairArea">' +
       '<h2 style="margin:0 0 6px">雙核 AI 通訊管家</h2>' +
-      '<p style="color:#94a3b8;margin:0 0 18px">配對碼 5 分鐘內有效、只能用一次；選一種方式連接</p>' +
+      '<p style="color:#94a3b8;margin:0 0 18px">配對碼 5 分鐘內有效、只能用一次；同 Wi-Fi 請掃上面「方式 1」</p>' +
       '<div style="max-width:560px;margin:0 auto 18px;background:#1e293b;border:1px solid #334155;border-radius:16px;padding:18px">' +
-      '<div style="font-size:15px;font-weight:700;color:#f8fafc;margin-bottom:6px">方式 1｜同 Wi-Fi 直接開本機 App（免公網）</div>' +
-      '<p style="color:#94a3b8;font-size:13px;line-height:1.5;margin:0 0 12px">手機／iPad 連同一個 Wi-Fi，用相機或 Safari 掃這個 QR。App 直接由這台電腦提供並自動配對，不經過公網隧道。</p>' +
-      '<img id="qrLocal" src="' + localQr + '" width="260" height="260" alt="同 Wi-Fi 本機 App QR code" style="background:#fff;padding:10px;border-radius:14px" />' +
+      '<div style="font-size:16px;font-weight:700;color:#34d399;margin-bottom:6px">方式 1｜同 Wi-Fi 直接開本機 App（免公網）</div>' +
+      '<p style="color:#cbd5e1;font-size:13px;line-height:1.5;margin:0 0 12px">手機／iPad 連同一個 Wi-Fi，用相機或 Safari 掃這個 QR。App 直接由這台電腦提供並自動配對，不經過公網隧道。</p>' +
+      '<img id="qrLocal" src="' + qrLocal + '" width="320" height="320" alt="同 Wi-Fi 本機 App QR code" style="background:#fff;padding:10px;border-radius:14px" />' +
       '<div style="margin:10px 0 0;word-break:break-all;font-size:11px;color:#7dd3fc"><a href="' + escHtml(localAppUrl) + '" style="color:#7dd3fc">' + escHtml(localAppUrl) + '</a></div>' +
       '</div>' +
-      '<div style="max-width:560px;margin:0 auto 18px;background:#111c32;border:1px solid #334155;border-radius:16px;padding:18px">' +
-      '<div style="font-size:15px;font-weight:700;color:#f8fafc;margin-bottom:6px">方式 2｜用已開啟的 App 內建掃碼</div>' +
-      '<p style="color:#94a3b8;font-size:13px;line-height:1.5;margin:0 0 12px">' + (tunnelUrl ? '用 App 的「掃描 QR code」掃下方 QR；走公網隧道，跨網路可用。' : '目前公網隧道已關閉：下方連結使用本機區網位址，需同 Wi-Fi 且 App 本身也是由本機／非 HTTPS 預覽開啟。') + '</p>' +
-      '<img id="qr" src="' + qr + '" width="320" height="320" alt="QR code" style="background:#fff;padding:12px;border-radius:16px" />' +
-      '</div>' +
+      publicCard +
       '<p style="margin:18px 0 6px;font-size:15px;color:#e2e8f0">配對碼 <b id="code" style="color:#7dd3fc;letter-spacing:2px">' + pairing.code + '</b>' +
       ' · <span id="count">--</span></p>' +
       '<p id="expired" style="display:none;color:#fbbf24;font-size:14px">配對碼已過期，請按下方按鈕重新產生</p>' +
       '<div style="margin:16px 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
       '<button id="cpyCode" style="background:#1e293b;color:#7dd3fc;border:1px solid #334155;font-weight:700;padding:11px 18px;border-radius:10px;font-size:14px;cursor:pointer">複製配對碼</button>' +
-      '<button id="cpyLink" style="background:#1e293b;color:#7dd3fc;border:1px solid #334155;font-weight:700;padding:11px 18px;border-radius:10px;font-size:14px;cursor:pointer">複製連結</button>' +
+      '<button id="cpyLink" title="同 Wi-Fi 開啟本機 App 用" style="background:#1e293b;color:#7dd3fc;border:1px solid #334155;font-weight:700;padding:11px 18px;border-radius:10px;font-size:14px;cursor:pointer">複製同 Wi-Fi 連結</button>' +
       '<button onclick="location.href=\'/api/agent/qr-page?refresh=1\'" ' +
       'style="background:#06b6d4;color:#0f172a;border:0;font-weight:700;padding:11px 22px;border-radius:10px;font-size:14px;cursor:pointer">' +
       '重新產生配對碼</button></div>' +
       '<p id="toast" style="height:20px;margin:0 0 6px;color:#34d399;font-size:13px"></p>' +
       '<p style="margin:8px 0 8px;color:#94a3b8;font-size:13px">Agent：' + agent.name + ' · ID ' + agent.id + '</p>' +
       '<div style="max-width:560px;margin:0 auto;background:#1e293b;border-radius:10px;padding:12px">' +
-      '<div style="font-size:12px;color:#64748b;text-align:left;margin-bottom:6px">連接串（手動貼到 App）</div>' +
+      '<div style="font-size:12px;color:#64748b;text-align:left;margin-bottom:6px">同 Wi-Fi 連結（手動貼到手機瀏覽器，或 App 的「貼上連結」）</div>' +
       '<code style="display:block;word-break:break-all;font-size:12px;color:#7dd3fc;text-align:left">' +
-      connect.replace(/&/g, '&amp;').replace(/</g, '&lt;') +
-      '</code></div>' +
+      escHtml(localAppUrl) +
+      '</code><div style="font-size:11px;color:#64748b;text-align:left;margin-top:8px;word-break:break-all">App 內建掃碼／公網連接串：' + escHtml(connectPublic || connectLocal) + '</div>' +
+      '</div>' +
       '<p style="color:#334155;font-size:12px;margin-top:24px">Habit Agent · local server</p>' +
       '</div>' +
       '<div id="pairedDone" style="display:none;max-width:420px;margin:40px auto 0;background:#1e293b;border:1px solid #334155;border-radius:16px;padding:28px 22px;text-align:center">' +
@@ -1737,12 +1752,14 @@ export function createApiHandler(store, deps = {}) {
       '<script>' +
       '(function(){' +
       'var code=' + JSON.stringify(pairing.code) + ';' +
-      'var link=' + JSON.stringify(connect) + ';' +
+      'var link=' + JSON.stringify(localAppUrl) + ';' +
+      'var publicLink=' + JSON.stringify(connectPublic) + ';' +
       'function toast(m){var el=document.getElementById("toast");el.textContent=m;setTimeout(function(){el.textContent="";},1600);}' +
       'function fallback(t){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("已複製");}catch(e){toast("複製失敗，請手動選取");}document.body.removeChild(ta);}' +
       'function copy(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("已複製");}).catch(function(){fallback(t);});}else{fallback(t);}}' +
       'document.getElementById("cpyCode").onclick=function(){copy(code);};' +
       'document.getElementById("cpyLink").onclick=function(){copy(link);};' +
+      'var cp=document.getElementById("cpyPublic");if(cp)cp.onclick=function(){copy(publicLink);};' +
       'var end=' + expiresAt + ';' +
       'var c=document.getElementById("count");var e=document.getElementById("expired");' +
       'function tick(){var left=Math.max(0,Math.round((end-Date.now())/1000));' +
@@ -1756,7 +1773,7 @@ export function createApiHandler(store, deps = {}) {
       '})();' +
       '</scr' + 'ipt>' +
       '</body></html>';
-    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', ...CORS });
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', ...CORS });
     res.end(html);
   }
 

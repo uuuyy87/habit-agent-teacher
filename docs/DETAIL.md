@@ -15,6 +15,7 @@
 - 習慣與行程存在本機 `data/`，不送上雲端；API 金鑰只留在使用者的手機。
 - 自動啟動 cloudflared quick tunnel，讓手機在區網外也能連回電腦。
 - **同 Wi-Fi 直連（v1.1.0 新增）**：插件內建由 MobiWebX 匯出的 App 前端（`web/`），由同一個 HTTP server 在 `/app/` 提供，因此 App 與 API 同源；不需要開啟公網 tunnel。
+- **配對連結優先順序（v1.1.1）**：掃碼頁把同 Wi-Fi 本機入口（方式 1）作為唯一主要 QR；「複製連結」與 DSH dock 的「複製配對連結」預設複製同 Wi-Fi 本機連結。公網 QR「方式 2」與「複製公網連結」只在 tunnel 開啟時顯示，用於跨網路或 App 內建掃碼。
 
 ## 安裝（Windows，教師試用）
 

@@ -24,7 +24,7 @@
 > 這是 **v1.1.0** 新增的方式。原本在 HTTPS 的 MobiWebX 預覽頁直接抓 `http://<電腦IP>:8765` 會被瀏覽器 Mixed Content 擋下，所以改用 Agent 自己提供的本機 App 入口。
 
 1. 在 DSH 打開 habit-agent 的**掃碼頁**（插件 dock 的「掃碼頁」，或電腦瀏覽器開 `http://127.0.0.1:8765/api/agent/qr-page`）。
-2. 手機／iPad 連**同一個 Wi-Fi**，用相機或 Safari 掃「**方式 1｜同 Wi-Fi 直接開本機 App（免公網）**」的 QR。它會開啟 `http://<電腦區網IP>:8765/app/`，並用網址帶的一次性配對碼自動配對。
+2. 手機／iPad 連**同一個 Wi-Fi**，用相機或 Safari 掃頁面上方最大的綠色「**方式 1｜同 Wi-Fi 直接開本機 App（免公網）**」QR（不是下方較小的方式 2）。它會開啟 `http://<電腦區網IP>:8765/app/`，並用網址帶的一次性配對碼自動配對。
 3. 第一次用這個本機 App 入口時，它會被視為新裝置；請到電腦 DSH 的 habit-agent 插件設定頁，把這個新裝置設為「已信任／一般裝置」，再回 App 按「重新檢查」。之後同一個 Safari 來源會沿用這台裝置。
 4. **不需要**先開 tunnel。這條路徑的 App 頁面與 API 都由電腦的 habit-agent 在區網 HTTP 提供，彼此同源；只有 App 的前端程式庫仍會從 MobiWebX 的 CDN 載入（手機首次開啟仍需能連外網取得這些函式庫；習慣資料與 Agent API 不會經過公網）。
 5. 若開啟 tunnel，掃碼頁仍保留「方式 2｜用已開啟的 App 內建掃碼」；公網模式下可在跨網路使用。關掉 tunnel 後請用方式 1，或使用自己打包的原生 App。
@@ -47,6 +47,7 @@
 完整記錄見 [`CHANGELOG.md`](CHANGELOG.md)。
 
 - **v1.1.0（2026-12-24）**：新增同 Wi-Fi 直連——habit-agent 內建 `web/` 前端並在 `http://<區網IP>:8765/app/` 提供；掃碼頁新增「方式 1」QR 自動帶配對碼；App 在 `/app/` 開啟時自動綁定同源 Agent、移除寫死的舊 trycloudflare 預設位址；修正關閉公網隧道後 App 接不上的問題。
+- **v1.1.1（2026-12-24）**：修正掃碼頁／複製連結仍優先連公網——方式 1 改為唯一主要 QR、複製連結改複製同 Wi-Fi 本機連結；公網 QR 與「複製公網連結」只在 tunnel 開啟時以次要形式出現；掃碼頁加 `Cache-Control: no-store`。
 - **v1.0.1**：支援較舊的 DSH `0.2.2-rc.5`；README 加入 YouTube 示範影片。
 - **v1.0.0**：首次公開發布；採 AGPL-3.0-only 與商業授權雙軌（見 `LICENSE`、`COMMERCIAL.md`）。
 

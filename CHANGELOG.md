@@ -1,5 +1,17 @@
 # 更新日誌（Changelog）
 
+## v1.1.1 — 2026-12-24
+
+### 修正：同 Wi-Fi 連線被當成公網
+
+- **掃碼頁（`/api/agent/qr-page`）**：把「方式 1｜同 Wi-Fi 直接開本機 App（免公網）」改成唯一的主要 QR（放大、加大字、標示綠色）；原本的大 QR 與「複製連結」會優先帶公網 tunnel 網址，導致手機掃到／複製到公網。
+- 掃碼頁的「**複製連結**」改叫「複製同 Wi-Fi 連結」，複製的是本機直連網址 `http://<區網IP>:<埠>/app/?code=...&name=...&url=http://<區網IP>:<埠>`；只有 tunnel 開啟時才另外顯示縮小的「方式 2｜跨網路／已開 App 內建掃碼」與「複製公網連結」按鈕。
+- 公網 tunnel 關閉時，掃碼頁不再顯示方式 2；頁面仍由本機 server 提供，並加上 `Cache-Control: no-store`，避免重新載入卻看到舊 QR 頁。
+- `/api/agent/qr` 的 `connect` 改以「發出請求的位址」為準（電腦本機呼叫就是區網 URL）；新增 `lanConnect`、`publicConnect`、`localAppUrl`（帶 `url=` 參數，可直接用 Safari 開，也可貼進 App 的手動連結）。
+- **DSH dock「複製配對連結」**：改複製 `localAppUrl`（同 Wi-Fi 本機連結），找得到時不再優先用公網；提示改成「已複製同 Wi-Fi 連結」。跨網路請用掃碼頁的方式 2／「複製公網連結」。
+
+> 為什麼還是不要用 HTTPS 的 MobiWebX 預覽頁直接連公網以外的 LAN HTTP：瀏覽器 Mixed Content 限制不變；同 Wi-Fi 請用 `/app/` 本機入口。
+
 ## v1.1.0 — 2026-12-24
 
 ### 新增：同 Wi-Fi 直連 App（免公網隧道）

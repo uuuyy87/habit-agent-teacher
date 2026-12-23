@@ -193,9 +193,10 @@ window.__ModuleLoader__.load({
         try {
           const res = await fetch(BASE + '/api/agent/qr', { cache: 'no-store' });
           const j = await res.json();
-          if (!j.connect) throw new Error('no connect link');
-          await navigator.clipboard.writeText(j.connect);
-          showMsg('已複製配對連結');
+          const link = j.localAppUrl || j.connect;
+          if (!link) throw new Error('no connect link');
+          await navigator.clipboard.writeText(link);
+          showMsg('已複製同 Wi-Fi 連結');
         } catch (e) {
           showMsg('複製失敗');
         }
@@ -237,7 +238,7 @@ window.__ModuleLoader__.load({
                 style: styles.dockBtn,
                 onClick: copyPairLink,
                 type: 'button',
-                title: '複製含配對碼的連結：貼到 App 的「貼上連結」即可配對（5 分鐘內有效）',
+                title: '複製同 Wi-Fi 連結：在手機瀏覽器開本機 App 自動配對，或貼到 App 的「貼上連結」（5 分鐘內有效）；跨網路請用掃碼頁的方式 2',
               },
               '複製配對連結',
             )

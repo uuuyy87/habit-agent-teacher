@@ -647,6 +647,17 @@ const pairWithCode = async (url, code, fallbackName) => {
 const applyConnectString = async (raw) => {
   const text = String(raw || '').trim();
   if (!text) { pairError.value = '格式不正確，請確認配對碼為 8 位英數字或連結格式正確'; return false; }
+  // 同 Wi-Fi 本機 App 入口：HTTPS 預覽頁不能 fetch HTTP 區網 API（Mixed Content），
+  // 但可以整頁導向；導向後 /app/?code=... 由 habit-agent 同源提供並自動配對。
+  if (/^https?:\/\//i.test(text)) {
+    try {
+      const u = new URL(text);
+      if (u.pathname === '/app' || u.pathname.startsWith('/app/')) {
+        window.location.href = u.href;
+        return true;
+      }
+    } catch (e) {}
+  }
   const looksLikeCode = /^[A-Za-z0-9]{8}$/.test(text) && text.indexOf('?') < 0 && text.indexOf('://') < 0;
   let url = '';
   let code = '';
@@ -758,6 +769,15 @@ const cancelLink = () => { linkOpen.value = false; linkInput.value = ''; pairErr
 const applyLink = async () => {
   const text = linkInput.value.trim();
   if (!text) { pairError.value = '格式不正確，請確認配對碼為 8 位英數字或連結格式正確'; return; }
+  if (/^https?:\/\//i.test(text)) {
+    try {
+      const u = new URL(text);
+      if (u.pathname === '/app' || u.pathname.startsWith('/app/')) {
+        window.location.href = u.href;
+        return;
+      }
+    } catch (e) {}
+  }
   const qIdx = text.indexOf('?');
   const query = qIdx >= 0 ? text.slice(qIdx + 1) : text;
   let params;

@@ -1,5 +1,13 @@
 # 更新日誌（Changelog）
 
+## v1.1.2 — 2026-12-24
+
+### 修正：在最新 MobiWebX 預覽頁內用「App 內建掃碼」掃同 Wi-Fi QR 連不上
+
+- App 的 `SettingsPage.vue`：`applyConnectString()`（相機／條碼掃碼）與 `applyLink()`（貼上連結）遇到 `http(s)://.../app/?...` 本機 App 入口時，不再用 `fetch()` 打 HTTP 區網 API，而是直接**整頁導向**該 URL。
+- 原因：MobiWebX 預覽是 HTTPS 頁面，直接 fetch `http://<區網IP>:8765` 會被瀏覽器 Mixed Content 擋下；整頁導向到 `http://<區網IP>:8765/app/?code=...` 後，App 與 API 同源，`localBoot` 即可自動配對。
+- 最新 `app.json` 已同步合併（`SettingsPage.vue`，798,604 bytes）；插件內建 `web/SettingsPage.vue` 也已同步，無需重新匯出 web 才能用 `/app/`。
+
 ## v1.1.1 — 2026-12-24
 
 ### 修正：同 Wi-Fi 連線被當成公網

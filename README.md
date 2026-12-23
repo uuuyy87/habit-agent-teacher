@@ -48,6 +48,7 @@
 
 - **v1.1.0（2026-12-24）**：新增同 Wi-Fi 直連——habit-agent 內建 `web/` 前端並在 `http://<區網IP>:8765/app/` 提供；掃碼頁新增「方式 1」QR 自動帶配對碼；App 在 `/app/` 開啟時自動綁定同源 Agent、移除寫死的舊 trycloudflare 預設位址；修正關閉公網隧道後 App 接不上的問題。
 - **v1.1.1（2026-12-24）**：修正掃碼頁／複製連結仍優先連公網——方式 1 改為唯一主要 QR、複製連結改複製同 Wi-Fi 本機連結；公網 QR 與「複製公網連結」只在 tunnel 開啟時以次要形式出現；掃碼頁加 `Cache-Control: no-store`。
+- **v1.1.2（2026-12-24）**：最新 MobiWebX 預覽頁內用「App 內建掃碼」或貼上連結掃到同 Wi-Fi `/app/` 入口時，改整頁導向本機 App，不再從 HTTPS 直接 fetch 區網 HTTP（避免 Mixed Content 連不上）；`app.json` 與內建 `web/SettingsPage.vue` 同步更新。
 - **v1.0.1**：支援較舊的 DSH `0.2.2-rc.5`；README 加入 YouTube 示範影片。
 - **v1.0.0**：首次公開發布；採 AGPL-3.0-only 與商業授權雙軌（見 `LICENSE`、`COMMERCIAL.md`）。
 

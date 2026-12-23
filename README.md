@@ -27,8 +27,9 @@
 2. 手機／iPad 連**同一個 Wi-Fi**，用相機或 Safari 掃頁面上方最大的綠色「**方式 1｜同 Wi-Fi 直接開本機 App（免公網）**」QR（不是下方較小的方式 2）。它會開啟 `http://<電腦區網IP>:8765/app/`，並用網址帶的一次性配對碼自動配對。
 3. 第一次用這個本機 App 入口時，它會被視為新裝置；請到電腦 DSH 的 habit-agent 插件設定頁，把這個新裝置設為「已信任／一般裝置」，再回 App 按「重新檢查」。之後同一個 Safari 來源會沿用這台裝置。
 4. **不需要**先開 tunnel。這條路徑的 App 頁面與 API 都由電腦的 habit-agent 在區網 HTTP 提供，彼此同源；只有 App 的前端程式庫仍會從 MobiWebX 的 CDN 載入（手機首次開啟仍需能連外網取得這些函式庫；習慣資料與 Agent API 不會經過公網）。
-5. 若開啟 tunnel，掃碼頁仍保留「方式 2｜用已開啟的 App 內建掃碼」；公網模式下可在跨網路使用。關掉 tunnel 後請用方式 1，或使用自己打包的原生 App。
-6. 電腦的區網 IP 換了（例如換 Wi-Fi）時，請重新掃一次掃碼頁的新 QR；舊 IP 的網址會失效。
+5. 要在最新 MobiWebX **HTTPS 預覽頁內用「App 內建掃碼」**掃方式 1 的話，請先重新匯入本 repo [`mobiwebx/app.json`](mobiwebx/app.json)（已含整頁導向本機 App 的修正；細節見 [`mobiwebx/README.md`](mobiwebx/README.md)）。若只是用手機相機／Safari 掃 QR，不需要重新匯入 MobiWebX。
+6. 若開啟 tunnel，掃碼頁會保留「方式 2｜用已開啟的 App 內建掃碼」；公網模式下可在跨網路使用。關掉 tunnel 後只顯示方式 1。
+7. 電腦的區網 IP 換了（例如換 Wi-Fi）時，請重新掃一次掃碼頁的新 QR；舊 IP 的網址會失效。
 
 ## 資料藏在哪裡
 

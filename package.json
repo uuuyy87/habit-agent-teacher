@@ -1,6 +1,6 @@
 {
   "name": "@local/habit-agent",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "private": true,
   "license": "AGPL-3.0-only",
   "author": "uuuyy87 (https://github.com/uuuyy87)",
@@ -26,7 +26,9 @@
     "icon.svg",
     "docs/DETAIL.md",
     "data/holidays-*.json",
+    "web/**",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE",
     "COMMERCIAL.md",
     "THIRD_PARTY_NOTICES.md"

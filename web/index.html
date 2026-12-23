@@ -1,0 +1,281 @@
+<!DOCTYPE HTML>
+<html lang="en">
+
+<head>
+  <!-- mobiwebx v1.0.9 -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+      {
+        "imports": {
+          "@material/web/": "https://esm.run/@material/web/"
+        }
+      }
+    </script>
+  <script type="module">
+    import '@material/web/all.js';
+    import { styles as typescaleStyles } from '@material/web/typography/md-typescale-styles.js';
+
+    document.adoptedStyleSheets.push(typescaleStyles.styleSheet);
+  </script>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="icon" href="https://iotapp.ttu.edu.tw/SnapIonic8.1/test/assets/icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Ionic -->
+  <script type="module" src="https://iotapp.ttu.edu.tw/cdn/@ionic/core/6.7.5/dist/ionic/ionic.esm.js"></script>
+  <script nomodule src="https://iotapp.ttu.edu.tw/cdn/@ionic/core/6.7.5/dist/ionic/ionic.js"></script>
+  <link href="https://iotapp.ttu.edu.tw/cdn/@ionic/core/6.7.5/css/ionic.bundle.css" rel="stylesheet">
+
+  <script src="https://iotapp.ttu.edu.tw/ionic/VueIonicComponents.js"></script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/vue/3.2.44/vue.global.js"></script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/vuex/4.1.0/vuex.global.js"></script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/vue-router/4.3.0/vue-router.global.js"></script>
+
+  <script src="routes.js"></script>
+
+  <script src="https://iotapp.ttu.edu.tw/cdn/vue3-sfc-loader/0.9.0/vue3-sfc-loader.js"></script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/@vueuse/shared/9.2.0/index.iife.min.js"></script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/@vueuse/core/9.2.0/index.iife.min.js"></script>
+
+  <script src="https://iotapp.ttu.edu.tw/cdn/paho-mqtt/1.0.1/mqttws31.js"></script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/mqtt/5.10.4/mqtt.min.js"></script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/axios/1.3.4/axios.min.js"> </script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/md5/md5.js"> </script>
+  <script src="https://iotapp.ttu.edu.tw/ionic/vue3-config-test.js?v=1"></script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/vue-demi/0.14.6/vue-demi.js"></script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/pinia/2.0.0-rc.10/pinia.js"></script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/vue-i18n/9.7.0/vue-i18n.js"></script>
+
+  <script src="https://iotapp.ttu.edu.tw/cdn/crypto-js/crypto-js.min.js"></script>
+  <script src="SystemStore.js"></script>
+  <script src="SystemLanguage.js"></script>
+  <link rel="stylesheet" href="SystemGlobal.css">
+  <script src="https://iotapp.ttu.edu.tw/cdn/swiper/11.2.6/swiper-element-bundle.min.js"></script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/tsparticles/2.12.0/tsparticles.bundle.min.js"></script>
+  <script type="module" src="https://iotapp.ttu.edu.tw/cdn/web-particles/2.9.3/web-particles.min.js"></script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/peerjs/1.5.4/peerjs.min.js"></script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/jwt-decode/jwt-decode.min.js"></script>
+
+  <!-- Toast UI Editor (Markdown/WYSIWYG) -->
+  <link rel="stylesheet" href="https://iotapp.ttu.edu.tw/cdn/@toastui/editor/3.2.2/toastui-editor.min.css">
+  <script src="https://iotapp.ttu.edu.tw/cdn/@toastui/editor/3.2.2/toastui-editor-all.min.js"></script>
+
+  <!-- 確保正確的 tui-code-snippet 版本 -->
+  <script src="https://iotapp.ttu.edu.tw/cdn/tui-code-snippet/1.5.2/tui-code-snippet.min.js"></script>
+
+  <!-- Toast UI Image Editor (圖片編輯器) -->
+  <link rel="stylesheet" href="https://iotapp.ttu.edu.tw/cdn/tui-image-editor/3.15.3/tui-image-editor.css" />
+  <script src="https://iotapp.ttu.edu.tw/cdn/fabric/4.4.0/fabric.js"></script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/tui-color-picker/2.2.7/tui-color-picker.js"></script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/tui-image-editor/3.15.3/tui-image-editor.js"></script>
+
+  <!-- 引入 chart 的lib -->
+  <script src="https://iotapp.ttu.edu.tw/cdn/luxon/1.26.0/luxon.js"></script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/chart.js/3.0.1/chart.js"></script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/chartjs-adapter-luxon/1.0.0/chartjs-adapter-luxon.js"></script>
+  <script src="https://iotapp.ttu.edu.tw/cdn/chartjs-chart-financial/0.2.0/chartjs-chart-financial.js"></script>
+
+  <!-- 日曆fullcalendar -->
+  <script src="https://iotapp.ttu.edu.tw/cdn/fullcalendar/6.1.8/index.global.min.js"></script>
+
+  <!-- Leaflet 地圖 -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+  <!-- MathLive -->
+  <script src="https://iotapp.ttu.edu.tw/cdn/mathlive/0.105.2/mathlive.min.js"></script>
+  <link rel="https://iotapp.ttu.edu.tw/cdn/mathlive/0.105.2/mathlive-static.min.css"></link>
+
+  <!-- DOMPurify -->
+  <script src="https://iotapp.ttu.edu.tw/cdn/dompurify/3.2.5/purify.min.js"></script>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-storage-compat.js"></script>
+
+  <!-- Google 地圖 -->
+  <!-- <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap"></script> -->
+  <!-- start insert js -->
+  <!-- end insert js -->
+  <!-- start insert css -->
+  <!-- end insert css -->
+  <style>
+    html, body { height:100vh; margin:0; }
+
+  /* ========= iOS ========= */
+  /* header 直接吃 safe-area，toolbar 固定高度 56px */
+  .platform-ios ion-header {
+    padding-top: env(safe-area-inset-top);
+  }
+  .platform-ios ion-toolbar {
+    padding-top: 0 !important;
+    min-height: 56px !important;
+  }
+
+  /* ========= Android ========= */
+  /* header 不加高，toolbar 直接加 safe-area */
+  .platform-android ion-header {
+    padding-top: 0 !important;
+  }
+  .platform-android ion-toolbar {
+    padding-top: constant(safe-area-inset-top, 0px);
+    padding-top: env(safe-area-inset-top, 0px);
+    min-height: calc(56px + constant(safe-area-inset-top,0px));
+    min-height: calc(56px + env(safe-area-inset-top,0px));
+  }
+
+  /* ========= 桌機模擬保險 ========= */
+  /* 沒有 platform 類別時，也強制 toolbar 下移 */
+  ion-toolbar {
+    padding-top: constant(safe-area-inset-top, 0px);
+    padding-top: env(safe-area-inset-top, 0px);
+    min-height: calc(56px + constant(safe-area-inset-top,0px));
+    min-height: calc(56px + env(safe-area-inset-top,0px));
+  }
+
+  /* toolbar 與 header 背景延伸到頂部 */
+  ion-header, ion-toolbar {
+    background: var(--ion-toolbar-background, var(--ion-color-primary, #3880ff)) !important;
+  }
+
+  /* 移除舊的全域上邊距，避免 Android 出現白邊 */
+  ion-content { --padding-top: 0 !important; }
+  body, .app-header, header { padding-top: 0 !important; }
+  html, body { height: 100%; margin: 0; background: #fff; overflow: auto; }
+        ::-webkit-scrollbar { display: none; }
+        ion-app { height: 100% !important; }
+  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title> v1.0.8 </title>
+  <script type="module">
+    import { toastController } from 'https://iotapp.ttu.edu.tw/cdn/@ionic/core/6.7.5/dist/ionic/index.esm.js';
+    window.toastController = toastController;
+    import { menuController } from 'https://iotapp.ttu.edu.tw/cdn/@ionic/core/6.7.5/dist/ionic/index.esm.js';
+    window.menuController = menuController;
+    import { loadingController } from 'https://iotapp.ttu.edu.tw/cdn/@ionic/core/6.7.5/dist/ionic/index.esm.js';
+    window.loadingController = loadingController;
+    import { actionSheetController } from 'https://iotapp.ttu.edu.tw/cdn/@ionic/core/6.7.5/dist/ionic/index.esm.js';
+    window.actionSheetController = actionSheetController;
+    import { pickerController } from 'https://iotapp.ttu.edu.tw/cdn/@ionic/core/6.7.5/dist/ionic/index.esm.js';
+    window.pickerController = pickerController;
+  </script>
+  <!-- start inject font css -->
+  <!-- end inject font css -->
+  <script>
+  (function () {
+    // 在 <html> 標上平台類別
+    const ua = navigator.userAgent || '';
+    const isIOS = /iP(hone|ad|od)/i.test(ua);
+    const isAndroid = /Android/i.test(ua);
+    const rootEl = document.documentElement;
+    rootEl.classList.toggle('platform-ios', !!isIOS);
+    rootEl.classList.toggle('platform-android', !!isAndroid);
+
+    // 估算頂部被系統佔用的高度：優先 visualViewport，其次外框模擬提供，最後 Android fallback
+    function computeSafeTop() {
+      const vv = window.visualViewport;
+      let top = vv && typeof vv.offsetTop === 'number' ? vv.offsetTop : 0;
+
+      // 若被嵌在模擬器 iframe，同源時讀取外框的安全區（若外框有設定）
+      try {
+        if (window.parent !== window) {
+          const fe = window.frameElement;
+          // 1) 先看 iframe 的 margin-top
+          if (fe) {
+            const mt = parseInt(getComputedStyle(fe).marginTop || '0', 10) || 0;
+            if (mt > 0) top = mt;
+          }
+          // 2) 再看父層容器的 --sim-safe-top
+          const screenEl = fe?.parentElement;
+          if (screenEl) {
+            const v = parseInt(getComputedStyle(screenEl).getPropertyValue('--sim-safe-top') || '0', 10) || 0;
+            if (v > 0) top = v;
+          }
+        }
+      } catch (e) { /* 跨網域就忽略 */ }
+
+      // Android 偶爾 vv.offsetTop 為 0：給一個保守 fallback，避免白邊
+      if (top === 0 && isAndroid) top = 34;
+
+      return Math.max(0, Math.floor(top));
+    }
+
+    function applySafeTop(px) {
+      rootEl.style.setProperty('--safe-top', px + 'px');
+      rootEl.style.setProperty('--ion-safe-area-top', px + 'px');
+    }
+
+    function updateSafeTop() { applySafeTop(computeSafeTop()); }
+
+    // 初始化與監聽
+    updateSafeTop();
+    window.addEventListener('resize', updateSafeTop);
+    window.addEventListener('orientationchange', updateSafeTop);
+    if (window.visualViewport) {
+      visualViewport.addEventListener('resize', updateSafeTop);
+      visualViewport.addEventListener('scroll', updateSafeTop);
+    }
+  })();
+</script>
+
+    
+    <script src="data-store.js"></script>
+    <script>
+      window.dataStore = bootstrapDataStore('localstorage', {
+  db: window.db,
+  client: window.supabaseClient,
+  baseUrl: "",
+  apiSpec: null,
+  getAuthHeader: () => ({})
+});
+
+    </script>
+
+
+</head>
+
+<body>
+  <div id="_root"> </div>
+
+  <script>
+    // 1. 確保 _options 支援路由 (如果 vue3-config.js 沒寫到的話)
+    if (_options && !_options.moduleCache['vue-router']) {
+        _options.moduleCache['vue-router'] = VueRouter;
+    }
+
+    const pinia = Pinia.createPinia();
+
+    // 2. 定義入口組件 (AppShell)，這裡固定載入 ./App.vue
+    const AppShell = Vue.defineAsyncComponent(() => loadModule('./AppVirtualRoot.vue', _options));
+
+    // 3. 建立 App，使用 AppShell 作為根模板
+    const _app = Vue.createApp({
+        components: { AppShell },
+        template: '<AppShell />' // 這裡會渲染 App.vue 及其內部的 <router-view>
+    });
+        
+    _app.use(pinia);
+    _app.use(_i18n);
+    const _store = _systemStore();
+for (const name of ['_setStore','_getStore','_removeStore','_clearStore','_getAllStore']) { if (typeof _store[name] === 'function') window[name] = _store[name].bind(_store); }
+    for (const name of ['_setStore','_getStore','_removeStore','_clearStore','_getAllStore']) {
+        if (typeof _store[name] === 'function') window[name] = _store[name].bind(_store);
+    }
+    _app.use(_router);
+    if (window._setIonicConponents) _setIonicConponents(_app);
+
+    // [優化] 確保路由就緒後才掛載，避免進入時中間空白
+    _router.isReady().then(() => {
+        window._vm = _app.mount("#_root");
+window._vm=_app._instance?.proxy;
+        window._app = _app;
+    });
+  </script>
+</body>
+
+</html>

@@ -14,6 +14,7 @@
 - 裝置白名單與一次性配對碼；手機 App 可查看已連線裝置、逐台或全部踢掉。
 - 習慣與行程存在本機 `data/`，不送上雲端；API 金鑰只留在使用者的手機。
 - 自動啟動 cloudflared quick tunnel，讓手機在區網外也能連回電腦。
+- **同 Wi-Fi 直連（v1.1.0 新增）**：插件內建由 MobiWebX 匯出的 App 前端（`web/`），由同一個 HTTP server 在 `/app/` 提供，因此 App 與 API 同源；不需要開啟公網 tunnel。
 
 ## 安裝（Windows，教師試用）
 
@@ -21,7 +22,10 @@
 2. 把 `habit-agent-teacher.zip` 解壓縮到固定資料夾（例如 `文件\habit-agent-teacher`）。之後不要移動或刪除這個資料夾，也不要直接在壓縮檔裡點選。
 3. 開啟 DSH 的 **Plugins（插件）** 頁，選 **Add plugin／新增插件**，選擇解壓縮後的那個資料夾（裡面直接看得到 `package.json` 的那一層）。
 4. 安裝後啟用 **本地習慣 Agent / Habit agent**。插件會自己在那台電腦開啟連接埠 8765；畫面下方或插件設定頁應出現 Habit Agent 狀態與配對 QR。
-5. 手機要連線時，從插件頁掃描 QR Code 或複製配對連結，貼進雙核 AI 通訊管家 App 的配對欄位。配對碼一次性、5 分鐘內有效。
+5. 手機要連線時：
+   - **同 Wi-Fi（免公網）**：在電腦開掃碼頁，手機用相機／Safari 掃「方式 1｜同 Wi-Fi 直接開本機 App（免公網）」的 QR；它會直接開 `http://<電腦區網IP>:8765/app/` 並自動配對。首次使用新入口時請到 DSH 插件設定頁把新裝置設為信任。**不要**用 HTTPS 的 MobiWebX 預覽頁直接抓區網 HTTP（會被 Mixed Content 擋下）。
+   - **跨網路／用 App 內建掃碼**：開啟公網 tunnel，掃「方式 2」的 QR，或把配對連結貼進 App 的配對欄位。
+   - 配對碼都是一次性、5 分鐘內有效。
 
 ## 首次啟動會發生什麼
 
@@ -39,6 +43,8 @@
 - **目前只支援 Windows**：插件自帶 `bin/cloudflared.exe`；macOS／Linux 尚未打包對應的 cloudflared。
 - 需要這台電腦保持開機，且 DSH 正在執行；手機連不到時先確認兩者在線。
 - 電腦的區網 IP 可能改變；配對連結與 quick tunnel 網址以插件頁當下顯示為準，重載插件或重開後可能更新。
+- 同 Wi-Fi 本機 App（`/app/`）首次配對一樣受裝置白名單保護；每個不同 Safari 來源（例如舊 HTTPS 預覽 vs 新的 `http://<IP>:8765`）都算不同裝置，需要在 DSH 插件頁各核准一次。
+- `/app/` 的前端程式庫仍從 MobiWebX 的 CDN（`iotapp.ttu.edu.tw`、Tailwind 等）載入，第一次開仍需外網；但習慣資料與 Agent API 全部只走同 Wi-Fi 的電腦。
 - quick tunnel 是 Cloudflare 的暫時性公開網址，不是正式固定網域；正式營運要換 named tunnel 並加上存取控管。不要把主權杖、`data/` 內的裝置憑證或傾印檔傳給別人。
 - 目前是教師試用／開發版：尚未上架 npm 公開市集，也未提供自動更新。
 

@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { readFile, writeFile, mkdir, appendFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve, extname, sep } from 'node:path';
 import { createServer } from 'node:http';
 import { networkInterfaces, homedir } from 'node:os';
 import { spawn } from 'node:child_process';
@@ -50,6 +50,61 @@ const DEVICES_FILE = fileURLToPath(new URL('./data/devices.json', import.meta.ur
 const NOTIFICATIONS_FILE = fileURLToPath(new URL('./data/notifications.json', import.meta.url));
 const SECURITY_FILE = fileURLToPath(new URL('./data/security.json', import.meta.url));
 const SCHEDULES_FILE = fileURLToPath(new URL('./data/schedules.json', import.meta.url));
+const WEB_DIR = fileURLToPath(new URL('./web/', import.meta.url));
+
+const WEB_MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.vue': 'text/plain; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
+};
+
+// 同 Wi-Fi 直連：由 Agent 自己的 HTTP server 提供 App 靜態檔（/app/），
+// 讓 App 與 API 同源，避免 HTTPS 預覽頁 fetch 區網 HTTP 被 Mixed Content 擋住。
+async function serveWebApp(req, res, pathname) {
+  const method = req.method || 'GET';
+  if (method !== 'GET' && method !== 'HEAD') {
+    res.writeHead(405, { ...CORS, allow: 'GET, HEAD', 'content-type': 'text/plain; charset=utf-8' });
+    res.end('method not allowed');
+    return;
+  }
+  const root = resolve(WEB_DIR);
+  let rel = pathname.slice('/app/'.length);
+  try {
+    rel = decodeURIComponent(rel);
+  } catch {
+    res.writeHead(400, { ...CORS, 'content-type': 'text/plain; charset=utf-8' });
+    res.end('bad request');
+    return;
+  }
+  if (!rel || rel.endsWith('/')) rel += 'index.html';
+  const file = resolve(root, rel);
+  if (file !== root && !file.startsWith(root + sep)) {
+    res.writeHead(403, { ...CORS, 'content-type': 'text/plain; charset=utf-8' });
+    res.end('forbidden');
+    return;
+  }
+  let data;
+  try {
+    data = await readFile(file);
+  } catch {
+    res.writeHead(404, { ...CORS, 'content-type': 'text/plain; charset=utf-8' });
+    res.end('not found');
+    return;
+  }
+  const type = WEB_MIME[extname(file).toLowerCase()] || 'application/octet-stream';
+  res.writeHead(200, {
+    ...CORS,
+    'content-type': type,
+    'cache-control': 'no-cache, no-store, must-revalidate',
+    'content-length': data.length,
+  });
+  res.end(method === 'HEAD' ? undefined : data);
+}
 
 // 讀 DSH profile 的模型供應商設定（只回非機密欄位；絕不讀取或回傳任何金鑰）
 function parseDshLlmProfile(opts = {}) {
@@ -331,13 +386,29 @@ function stopTunnel() {
 
 // ---------- 工具 ----------
 
-function lanIp() {
-  for (const list of Object.values(networkInterfaces())) {
+function lanIpCandidates() {
+  const scored = [];
+  for (const [name, list] of Object.entries(networkInterfaces())) {
     for (const ni of list || []) {
-      if (ni.family === 'IPv4' && !ni.internal) return ni.address;
+      if (ni.family !== 'IPv4' || ni.internal) continue;
+      const ip = ni.address;
+      if (/^169\.254\./.test(ip)) continue; // APIPA：通常沒有真的連上網路
+      let score = 0;
+      if (/^192\.168\./.test(ip)) score += 30;
+      else if (/^10\./.test(ip)) score += 20;
+      else if (/^172\.(1[6-9]|2\d|3[01])\./.test(ip)) score += 15;
+      else score -= 10;
+      if (/wi-?fi|wlan|wireless|ethernet|乙太|無線/i.test(name)) score += 20;
+      if (/vethernet|hyper-v|wsl|virtualbox|vmware|vbox|docker|tailscale|zerotier|loopback|bluetooth|tap|tun/i.test(name)) score -= 40;
+      scored.push({ ip, score });
     }
   }
-  return '127.0.0.1';
+  scored.sort((a, b) => b.score - a.score);
+  return scored.map((x) => x.ip);
+}
+
+function lanIp() {
+  return lanIpCandidates()[0] || '127.0.0.1';
 }
 
 async function readJson(file, fallback = null) {
@@ -826,6 +897,7 @@ export function createApiHandler(store, deps = {}) {
       agentId: agent.id,
       port: req.socket?.localPort,
       lanIp: lanIp(),
+      localAppUrl: 'http://' + lanIp() + (req.socket?.localPort ? ':' + req.socket.localPort : '') + '/app/',
       publicUrl: tunnelUrl,
       pendingAudits,
       time: new Date().toISOString(),
@@ -1598,10 +1670,18 @@ export function createApiHandler(store, deps = {}) {
     const force = ((req.url || '').split('?')[1] || '').includes('refresh=1');
     const agent = await ensureAgent();
     const pairing = await ensurePairing(force);
-    const connect = connectString(tunnelUrl || requestBase(req), agent, pairing);
-    const qr =
-      'https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=' +
-      encodeURIComponent(connect);
+    const port = req.socket?.localPort;
+    const lanBase = 'http://' + lanIp() + (port ? ':' + port : '');
+    const localAppUrl =
+      lanBase + '/app/?code=' + encodeURIComponent(pairing.code) +
+      '&name=' + encodeURIComponent(agent.name || 'Habit Agent');
+    const connect = connectString(tunnelUrl || lanBase, agent, pairing);
+    const makeQr = (data) =>
+      'https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=' + encodeURIComponent(data);
+    const qr = makeQr(connect);
+    const localQr = makeQr(localAppUrl);
+    const escHtml = (s) =>
+      String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const expiresAt = pairing.expiresAt;
     const html =
       '<!doctype html><html><head><meta charset="utf-8">' +
@@ -1610,8 +1690,18 @@ export function createApiHandler(store, deps = {}) {
       '<body style="margin:0;background:#0f172a;color:#fff;font-family:-apple-system,Segoe UI,sans-serif;text-align:center;padding:36px 20px">' +
       '<div id="pairArea">' +
       '<h2 style="margin:0 0 6px">雙核 AI 通訊管家</h2>' +
-      '<p style="color:#94a3b8;margin:0 0 18px">用 App 掃描下方 QR code 配對</p>' +
+      '<p style="color:#94a3b8;margin:0 0 18px">配對碼 5 分鐘內有效、只能用一次；選一種方式連接</p>' +
+      '<div style="max-width:560px;margin:0 auto 18px;background:#1e293b;border:1px solid #334155;border-radius:16px;padding:18px">' +
+      '<div style="font-size:15px;font-weight:700;color:#f8fafc;margin-bottom:6px">方式 1｜同 Wi-Fi 直接開本機 App（免公網）</div>' +
+      '<p style="color:#94a3b8;font-size:13px;line-height:1.5;margin:0 0 12px">手機／iPad 連同一個 Wi-Fi，用相機或 Safari 掃這個 QR。App 直接由這台電腦提供並自動配對，不經過公網隧道。</p>' +
+      '<img id="qrLocal" src="' + localQr + '" width="260" height="260" alt="同 Wi-Fi 本機 App QR code" style="background:#fff;padding:10px;border-radius:14px" />' +
+      '<div style="margin:10px 0 0;word-break:break-all;font-size:11px;color:#7dd3fc"><a href="' + escHtml(localAppUrl) + '" style="color:#7dd3fc">' + escHtml(localAppUrl) + '</a></div>' +
+      '</div>' +
+      '<div style="max-width:560px;margin:0 auto 18px;background:#111c32;border:1px solid #334155;border-radius:16px;padding:18px">' +
+      '<div style="font-size:15px;font-weight:700;color:#f8fafc;margin-bottom:6px">方式 2｜用已開啟的 App 內建掃碼</div>' +
+      '<p style="color:#94a3b8;font-size:13px;line-height:1.5;margin:0 0 12px">' + (tunnelUrl ? '用 App 的「掃描 QR code」掃下方 QR；走公網隧道，跨網路可用。' : '目前公網隧道已關閉：下方連結使用本機區網位址，需同 Wi-Fi 且 App 本身也是由本機／非 HTTPS 預覽開啟。') + '</p>' +
       '<img id="qr" src="' + qr + '" width="320" height="320" alt="QR code" style="background:#fff;padding:12px;border-radius:16px" />' +
+      '</div>' +
       '<p style="margin:18px 0 6px;font-size:15px;color:#e2e8f0">配對碼 <b id="code" style="color:#7dd3fc;letter-spacing:2px">' + pairing.code + '</b>' +
       ' · <span id="count">--</span></p>' +
       '<p id="expired" style="display:none;color:#fbbf24;font-size:14px">配對碼已過期，請按下方按鈕重新產生</p>' +
@@ -1695,10 +1785,23 @@ export function createApiHandler(store, deps = {}) {
   ]);
 
   return async function handle(req, res) {
-    const pathname = (req.url || '/').split('?')[0];
+    const rawUrl = req.url || '/';
+    const queryAt = rawUrl.indexOf('?');
+    const pathname = queryAt >= 0 ? rawUrl.slice(0, queryAt) : rawUrl;
+    const rawQuery = queryAt >= 0 ? rawUrl.slice(queryAt) : '';
     if (req.method === 'OPTIONS') {
       res.writeHead(204, CORS);
       res.end();
+      return;
+    }
+    // 本機 App 靜態檔（/app/）：公開、免 token；由同一個 server 提供，讓 App 與 API 同源。
+    if (pathname === '/app') {
+      res.writeHead(302, { ...CORS, location: '/app/' + rawQuery });
+      res.end();
+      return;
+    }
+    if (pathname.startsWith('/app/')) {
+      await serveWebApp(req, res, pathname);
       return;
     }
 
